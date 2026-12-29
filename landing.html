@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>spec-forge · 模糊需求转精确规格书 — 日更三作 ThreeADay</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         background: #0f172a; color: #e2e8f0; line-height: 1.7; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px 64px; }
+  .brand { color: #38bdf8; font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+  h1 { font-size: 38px; line-height: 1.25; margin-bottom: 14px; }
+  h1 .hl { color: #fbbf24; }
+  .sub { font-size: 18px; color: #94a3b8; margin-bottom: 36px; }
+  .demo { background: #1e293b; border: 1px solid #334155; border-radius: 12px;
+          padding: 20px 24px; font-family: ui-monospace, Menlo, monospace;
+          font-size: 14px; margin-bottom: 40px; overflow-x: auto; white-space: pre; }
+  .demo .bad { color: #f87171; } .demo .good { color: #4ade80; }
+  h2 { font-size: 24px; margin: 40px 0 18px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 22px; }
+  .card h3 { font-size: 18px; margin-bottom: 10px; color: #38bdf8; }
+  .card p { color: #cbd5e1; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 12px; overflow: hidden; }
+  th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid #334155; font-size: 15px; }
+  th { color: #38bdf8; } .price { color: #fbbf24; font-weight: 700; font-size: 18px; }
+  .note { color: #94a3b8; font-size: 13px; margin-top: 10px; }
+  .honest { background: #1c1917; border: 1px solid #44403c; border-radius: 12px; padding: 22px 24px; }
+  .honest li { margin-left: 20px; color: #d6d3d1; font-size: 15px; }
+  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid #334155;
+           color: #94a3b8; font-size: 14px; text-align: center; }
+  footer b { color: #e2e8f0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">日更三作 THREEADAY</div>
+  <h1>「要快、好用、智能，尽快上线」<br>先变成<span class="hl">能验收的规格书</span>，再开工</h1>
+  <p class="sub">spec-forge 把一句模糊需求转成精确规格书：自动标出模糊词、生成追问、
+     给完整度打分。面向独立开发者与小团队，纯本地运行，无需联网、无需 API key。</p>
+
+  <div class="demo"><span class="bad">$ python3 spec_forge.py new "做个智能客服，要快、好用，尽快上线"</span>
+检出模糊词：尽快、好用、智能、快
+  追问[快] 「快」指多少毫秒/秒内？在什么设备和数据量下？
+  追问[智能] 「智能」具体自动做什么？输入什么、输出什么、错了怎么办？
+<span class="good">$ python3 spec_forge.py check 规格书.md
+完整度评分：100/100（阈值 80）— 优秀：可直接进入开发/报价</span></div>
+
+  <h2>三个卖点</h2>
+  <div class="cards">
+    <div class="card"><h3>1 · 模糊词当场抓现行</h3>
+      <p>内置 22 个模糊词（快、好用、智能、尽快、等等……），每个词配一条能直接
+         发给客户的追问，逼出数字、枚举和可观察行为。</p></div>
+    <div class="card"><h3>2 · 完整度评分进 CI</h3>
+      <p>9 个字段逐项检查：缺字段、占位符、验收不可测、异常没写，逐项扣分并说明原因；
+         低于阈值退出码非 0，可卡住不合格规格书进仓库。</p></div>
+    <div class="card"><h3>3 · 模板 + 提示词包齐全</h3>
+      <p>规格书模板、给 AI 的四轮提示词（澄清→生成→审查→改写验收）、
+         12 组模糊话术改写对照表，拿来就能用在下一个客户身上。</p></div>
+  </div>
+
+  <h2>定价（建议价）</h2>
+  <table>
+    <tr><th>版本</th><th>内容</th><th>建议价</th></tr>
+    <tr><td>开源基础版</td><td>CLI（new / check / examples）+ 模板 + 样例</td><td class="price">免费</td></tr>
+    <tr><td>内容包版</td><td>提示词包 + 改写对照表 + 行业规格书范例集</td><td class="price">¥29</td></tr>
+    <tr><td>陪跑版</td><td>内容包 + 1 次真实需求规格书评审（异步文字）</td><td class="price">¥199</td></tr>
+  </table>
+  <p class="note">以上为建议定价，尚未正式开售；最终价格与购买方式以发布帖更新为准。
+     联系方式：发布帖站内私信。</p>
+
+  <h2>诚实边界</h2>
+  <div class="honest"><ul>
+    <li>工具只检查「写得是否精确、完整、可测」，不能保证需求本身正确或值得做。</li>
+    <li>评分是启发式规则，高分不等于没有逻辑矛盾；背景证据仍需人工核实。</li>
+    <li>模糊词表有限，行业黑话与隐含假设检不出来；单字词可能误伤正常表述。</li>
+    <li>追问帮你问对问题，答案必须来自需求方；待确认问题清零前不要据此报价。</li>
+  </ul></div>
+
+  <footer><b>日更三作 ThreeADay</b> —— 日更三个 AI 项目，成败都公开。<br>
+  本页为该品牌当日项目之一，成败与数据如实更新。</footer>
+</div>
+</body>
+</html>
