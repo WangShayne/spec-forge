@@ -1,7 +1,5 @@
 # spec-forge · 模糊需求转精确规格书
 
-**日更三作 ThreeADay** —— 日更三个 AI 项目，成败都公开。
-
 把一句「做个智能客服，要快、好用，尽快上线」，转成一份能估工时、能报价、
 能验收的精确规格书。纯本地 Python 标准库，无需联网、无需 API key、零额外付费。
 
@@ -78,12 +76,67 @@ spec-forge/
 │   └── 规格书样例.md           # 填好的样例，check 得 100 分
 ├── tests/
 │   └── test_spec_forge.py     # unittest：评分/模糊词/骨架/退出码
-├── landing.html               # 单文件落地页（内联 CSS，无外部资源）
-├── 定价与获客.md               # 定价建议、获客动作、私信回复模板
-└── 发布包.md                   # 即刻帖文案 + 封面图文字方案
+└── landing.html               # 单文件落地页（内联 CSS，无外部资源）
 ```
 
-## 品牌
+---
 
-日更三作 ThreeADay —— 日更三个 AI 项目，成败都公开。本项目为其中一作，
-成败与数据都会在发布帖中如实更新。
+# spec-forge · Turn Vague Requirements into Precise Specs (English)
+
+Turn "build a smart support bot — fast, easy to use, ship ASAP" into a spec you can estimate, quote, and accept against. Pure local Python standard library; no network, no API key.
+
+## The problem
+
+The classic traps when indie developers / small teams take on requirements:
+
+- The client says "fast, easy, smart, ASAP" and both sides mean different things; delivery turns into an argument.
+- No explicit "out of scope", so features keep creeping and hours blow up.
+- Acceptance criteria are untestable ("good experience"), so nobody knows when it's done.
+- Edge cases are unwritten (empty, duplicate, timeout, no permission), so launch means patches.
+
+spec-forge does three things: **generate a skeleton and interrogate vague words → score an existing spec and itemize every deduction → provide templates, a prompt pack, and a rewrite table**, so the fuzzy parts get clarified before work starts. Note: the built-in vague-word list targets common Chinese terms.
+
+## Quick start
+
+Python 3.8+, no third-party dependencies.
+
+```bash
+cd spec-forge
+python3 spec_forge.py new "做个智能客服，要快、好用，尽快上线" -o spec.md   # skeleton + vague-word questions
+python3 spec_forge.py check spec.md                                        # completeness score 0-100; exit 1 below 80 (CI-ready)
+python3 spec_forge.py check sample/规格书样例.md                            # sample scores 100
+python3 spec_forge.py check spec.md --threshold 90 --json
+python3 spec_forge.py examples
+python3 -m unittest discover -s tests -v
+```
+
+## Features
+
+| Feature | Description |
+|---|---|
+| `new "<vague requirement>"` | 9-field spec skeleton: background / target users / functional / non-functional / data definitions / boundaries & edge cases / acceptance criteria (Given-When-Then) / out of scope / open questions |
+| Vague-word detection | 22 built-in vague words, longest-match first to avoid double counting, each paired with a ready-to-send clarifying question |
+| `check file.md` | 0-100 completeness score with itemized deductions: missing fields (-8 each), empty fields, unfilled placeholders, vague words, acceptance criteria without Given-When-Then / numbers / enough items, weak edge-case coverage, undefined data terms, out-of-scope not itemized |
+| CI-ready | Exit 1 below threshold (default 80, `--threshold` adjustable); exit 2 if file missing; `--json` for machine-readable output |
+| `examples` | 3 vague→precise rewrite examples |
+| Content pack | Spec template, multi-round AI prompt pack, 12 vague-phrasing rewrites, a filled-in high-scoring sample |
+
+## Honest limitations
+
+- **It cannot guarantee the requirement itself is right.** It checks whether the spec is precise, complete, and testable — not whether the feature is worth building or a market exists. Verify the evidence in the background yourself.
+- **Scoring is heuristic** (field completeness, vague words, numbers, structure). A high score doesn't mean no logical contradictions; a low score doesn't mean a bad idea — just not yet written to an acceptable standard.
+- **The vague-word list is finite** (22 common Chinese terms); jargon and implicit assumptions slip through, and single-character words can false-positive on quoted text. Judge in context.
+- **It doesn't replace conversation.** The question list helps you ask the right things, but answers must come from the requester; don't quote until open questions are cleared.
+- Runs locally, no network, no data collection, no paid services.
+
+## Layout
+
+```
+spec-forge/
+├── README.md
+├── spec_forge.py              # CLI (standard library)
+├── templates/                 # spec template / AI prompt pack / rewrite table
+├── sample/                    # one vague requirement + filled sample scoring 100
+├── tests/test_spec_forge.py
+└── landing.html
+```
