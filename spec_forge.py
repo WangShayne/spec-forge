@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 """
 spec-forge —— 模糊需求转精确规格书
-日更三作 ThreeADay · 日更三个 AI 项目，成败都公开
 
 纯 Python 标准库，无需联网 / API key。
 子命令:
@@ -351,7 +350,7 @@ def cmd_examples(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="spec_forge.py",
-        description="spec-forge：把一句模糊需求转成可验收的精确规格书（日更三作 ThreeADay）")
+        description="spec-forge：把一句模糊需求转成可验收的精确规格书")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_new = sub.add_parser("new", help="由模糊需求生成规格书骨架 Markdown")
